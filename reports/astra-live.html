@@ -65,7 +65,7 @@ function go(k){
  tab=k;document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==k);
  for(const b of $('nav').children)b.classList.toggle('current',b.dataset.page===k);
  set('title',({home:'模型 B · 策略总览',research:'历史复盘',journal:'收盘验证记录',candidates:'候选排行'})[k]);
- if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+ const newURL=location.pathname+location.search+(k==='home'?'':'#view-'+k);history.replaceState(null,'',newURL);
  set('badge',k==='research'?'模拟账本 · 历史拟合':k==='journal'?'独立样本':'只读模拟');
  window.scrollTo({top:0,behavior:'instant'});if(tab==='home')requestAnimationFrame(plot);
 }
@@ -257,7 +257,7 @@ $('share').onclick=async()=>{
  catch{window.prompt('复制公开看板网址',url)}
 };
 $('refresh').onclick=()=>refresh(true);
-go(location.hash.slice(1)||'home');display();research();cases();
+go(location.hash.slice(1).replace(/^view-/, '')||'home');display();research();cases();
 if(livePage){
  refresh(true);
  setInterval(()=>{if(!document.hidden)refresh(false)},60000);
